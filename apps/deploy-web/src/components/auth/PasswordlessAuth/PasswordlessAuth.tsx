@@ -7,7 +7,6 @@ import Link from "next/link";
 import type { TurnstileRef } from "@src/components/turnstile/Turnstile";
 import { ClientOnlyTurnstile } from "@src/components/turnstile/Turnstile";
 import { useServices } from "@src/context/ServicesProvider";
-import { useFlag } from "@src/hooks/useFlag";
 import { useReturnTo } from "@src/hooks/useReturnTo/useReturnTo";
 import { useUser } from "@src/hooks/useUser";
 import { EmailCodeStart } from "../EmailCodeStart/EmailCodeStart";
@@ -22,7 +21,6 @@ export const DEPENDENCIES = {
   Link,
   OAuthRow,
   Turnstile: ClientOnlyTurnstile,
-  useFlag,
   useReturnTo,
   useUser
 };
@@ -35,7 +33,6 @@ export function PasswordlessAuth({ dependencies: d = DEPENDENCIES, ...props }: P
   const { publicConfig, analyticsService } = useServices();
   const { navigateBack } = d.useReturnTo({ defaultReturnTo: "/" });
   const { checkSession } = d.useUser();
-  const isOnboardingRedesignEnabled = d.useFlag("onboarding_redesign_v1");
   const [email, setEmail] = useState(props.initialEmail);
   const [screen, setScreen] = useState<"entry" | "verify">(props.initialScreen);
   const [screenKey, setScreenKey] = useState(0);
@@ -89,7 +86,7 @@ export function PasswordlessAuth({ dependencies: d = DEPENDENCIES, ...props }: P
     <>
       <div className="flex w-full flex-col items-center gap-2 text-center">
         <h1 className="text-[30px] leading-9 text-neutral-950 dark:text-neutral-50">{screen === "verify" ? "Check your email" : "Start deploying"}</h1>
-        {isOnboardingRedesignEnabled && screen === "entry" && (
+        {screen === "entry" && (
           <p className="text-sm leading-5 text-neutral-500 dark:text-neutral-400">$1 credit to deploy your first container. No card required.</p>
         )}
       </div>
